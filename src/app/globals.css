@@ -1,0 +1,213 @@
+@import "tailwindcss";
+
+/* ---------- Brand tokens ---------- */
+@theme {
+  --color-navy: #0a3161;
+  --color-teal: #008b8b;
+  --color-light-bg: #f4f8fb;
+  --color-ink: #333333;
+  --color-muted: #666666;
+  --font-sans: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* ---------- Base ---------- */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply font-sans text-ink leading-[1.6];
+  }
+}
+
+/* ---------- Semantic components ---------- */
+@layer components {
+  /* Buttons */
+  .btn {
+    @apply inline-block cursor-pointer rounded-[5px] border-none bg-teal px-5 py-2.5 font-bold text-white no-underline transition-colors duration-300 hover:bg-navy;
+  }
+  .btn-lg {
+    @apply px-[30px] py-[15px] text-[1.1rem];
+  }
+
+  /* Top bar */
+  .top-bar {
+    @apply flex justify-between bg-navy px-[5%] py-2 text-[0.85rem] text-white max-md:flex-col max-md:gap-[5px] max-md:text-center;
+  }
+  .top-bar-item {
+    @apply mr-[15px] max-md:hidden;
+
+  }
+  .top-bar-item-address{
+    @apply mr-[15px];
+    
+  }
+
+  /* Header */
+  .site-header {
+    @apply sticky top-0 z-[100] flex items-center justify-between bg-white px-[5%] py-[15px] shadow-[0_2px_10px_rgba(0,0,0,0.1)] max-md:flex-wrap max-md:gap-[15px];
+  }
+  .logo-wrap {
+    @apply flex items-center gap-[15px];
+  }
+  .logo-placeholder {
+    @apply flex h-[60px] w-[60px] items-center justify-center rounded-full bg-navy text-center text-[10px] font-bold text-white;
+  }
+  .logo-title {
+    @apply text-[1.4rem] leading-[1.1] font-bold text-navy uppercase;
+  }
+  .logo-subtitle {
+    @apply text-[1.1rem] font-semibold text-teal;
+  }
+  .logo-tagline {
+    @apply text-[0.8rem] text-muted italic;
+  }
+
+  /* Navigation */
+    .nav-list {
+    @apply flex list-none gap-[25px] max-md:flex-col max-md:items-center max-md:gap-3;
+  }
+  .nav-link {
+    @apply font-semibold text-navy no-underline transition-colors duration-300 hover:text-teal;
+  }
+  .site-menu {
+    @apply max-md:hidden max-md:w-full md:contents;
+  }
+  .site-menu[data-open="true"] {
+    @apply max-md:flex max-md:flex-col max-md:items-center max-md:gap-4 max-md:pb-2;
+  }
+
+  /* Hamburger button */
+  .menu-toggle {
+    @apply flex h-10 w-10 cursor-pointer flex-col items-center justify-center gap-[5px] rounded-[5px] border-none bg-transparent md:hidden;
+  }
+  .menu-bar {
+    @apply block h-[3px] w-6 rounded-full bg-navy transition-all duration-300;
+  }
+  .menu-toggle[aria-expanded="true"] .menu-bar:nth-child(1) {
+    @apply translate-y-2 rotate-45;
+  }
+  .menu-toggle[aria-expanded="true"] .menu-bar:nth-child(2) {
+    @apply opacity-0;
+  }
+  .menu-toggle[aria-expanded="true"] .menu-bar:nth-child(3) {
+    @apply -translate-y-2 -rotate-45;
+  }
+
+  /* Hero */
+  .hero {
+    @apply px-5 py-[120px] text-center text-white;
+    background:
+      linear-gradient(rgba(10, 49, 97, 0.8), rgba(0, 139, 139, 0.7)),
+      url("https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80")
+        center / cover;
+  }
+  .hero-title {
+    @apply mb-2.5 text-[2rem] font-bold tracking-[2px] uppercase md:text-5xl;
+  }
+  .hero-text {
+    @apply mb-[30px] text-[1.2rem] italic;
+  }
+
+  /* Sections */
+  .section {
+    @apply bg-light-bg px-[5%] py-20 text-center;
+  }
+  .section-title {
+    @apply mb-2.5 text-[2.2rem] font-bold text-navy;
+  }
+  .section-subtitle {
+    @apply mb-10 block font-bold text-teal uppercase;
+  }
+
+  /* Services */
+  .services-grid {
+    @apply grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-[30px];
+  }
+  .service-card {
+    @apply rounded-[10px] border-t-4 border-teal bg-white px-5 py-10 shadow-[0_5px_15px_rgba(0,0,0,0.05)] transition-transform duration-300 hover:-translate-y-[5px];
+  }
+  .service-title {
+    @apply mb-[15px] text-[1.17rem] font-bold text-navy;
+  }
+  .service-text {
+    @apply text-muted;
+  }
+
+  /* Footer */
+  .site-footer {
+    @apply bg-navy px-[5%] pt-[50px] pb-5 text-white;
+  }
+  .footer-grid {
+    @apply mb-[30px] grid grid-cols-[repeat(auto-fit,minmax(250px,1fr))] gap-10;
+  }
+  .footer-heading {
+    @apply mb-5 inline-block border-b-2 border-teal pb-[5px] text-base font-bold text-teal;
+  }
+  .footer-text {
+    @apply mb-2.5 text-[0.9rem];
+  }
+  .footer-list {
+    @apply list-none;
+  }
+  .footer-item {
+    @apply mb-2;
+  }
+  .footer-link {
+    @apply text-[0.9rem] text-white no-underline hover:text-teal;
+  }
+  .footer-bottom {
+    @apply border-t border-white/10 pt-5 text-center text-[0.8rem];
+  }
+
+    /* Section variants */
+  .section-white {
+    @apply bg-white;
+  }
+
+  /* About */
+  .about-grid {
+    @apply grid grid-cols-1 items-center gap-10 text-left md:grid-cols-2;
+  }
+  .about-image {
+    @apply flex h-[320px] items-center justify-center rounded-[10px] bg-linear-to-br from-navy to-teal p-5 text-center text-[1.1rem] font-semibold text-white shadow-[0_5px_15px_rgba(0,0,0,0.1)];
+  }
+  .about-heading {
+    @apply mb-2.5 text-[2.2rem] font-bold text-navy;
+  }
+  .about-label {
+    @apply mb-4 block font-bold text-teal uppercase;
+  }
+  .about-text {
+    @apply mb-4 text-muted;
+  }
+  .feature-list {
+    @apply mt-6 grid list-none grid-cols-1 gap-3 sm:grid-cols-2;
+  }
+  .feature-item {
+    @apply flex items-start gap-2 font-semibold text-navy;
+  }
+  .feature-check {
+    @apply text-teal;
+  }
+
+  /* Doctors */
+  .doctors-grid {
+    @apply grid grid-cols-[repeat(auto-fit,minmax(260px,1fr))] gap-[30px];
+  }
+  .doctor-card {
+    @apply rounded-[10px] border-b-4 border-teal bg-white px-5 py-[30px] shadow-[0_5px_15px_rgba(0,0,0,0.05)] transition-transform duration-300 hover:-translate-y-[5px];
+  }
+  .doctor-avatar {
+    @apply mx-auto mb-5 flex h-[110px] w-[110px] items-center justify-center rounded-full bg-navy text-[2rem] font-bold text-white;
+  }
+  .doctor-name {
+    @apply mb-1 text-[1.2rem] font-bold text-navy;
+  }
+  .doctor-role {
+    @apply mb-3 font-semibold text-teal;
+  }
+  .doctor-text {
+    @apply text-[0.9rem] text-muted;
+  }
+}
